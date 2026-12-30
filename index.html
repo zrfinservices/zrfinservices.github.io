@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZR Financial Services: car insurance quote</title>
+<meta property="og:title" content="ZR Financial Services: Car Insurance Quote">
+<meta property="og:description" content="Car insurance due for renewal? Send your details on WhatsApp and get a quote.">
+<meta property="og:type" content="website">
+<meta name="claude:search" content="A one-page car insurance renewal enquiry form for ZR Financial Services. Visitors enter their car number and contact details and send them on WhatsApp to get a quote. Navy and gold design with a number plate field.">
+<style>
+:root{box-sizing:border-box;--bg:#f3f6fb;--card:#fff;--ink:#0d2247;--mute:#4d5b76;--line:#b9c4d8;--gold:#e3a81c;--navy:#0d2247;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a1530;--card:#13224a;--ink:#eef2fb;--mute:#aeb9d4;--line:#3a4b76;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0a1530;--card:#13224a;--ink:#eef2fb;--mute:#aeb9d4;--line:#3a4b76;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:var(--navy);color:#fff;border-bottom:6px solid var(--gold);padding:20px}
+.w{max-width:480px;margin:auto}header b{color:var(--gold);font-size:1.7rem;margin-right:8px}
+h1{font-size:1.9rem;line-height:1.2;margin:20px 0 6px}p{margin:0 0 14px;color:var(--mute)}
+main{padding:4px 20px 28px}label{display:block;margin:14px 0 4px;font-weight:600}
+input{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.plate{display:flex;border:3px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--card)}
+.plate span{background:#1d4ed8;color:#fff;padding:0 10px;display:grid;place-items:end center;padding-bottom:10px;font-weight:700}
+.plate input{border:0;font-size:1.5rem;font-weight:700;text-transform:uppercase;letter-spacing:2px}
+.c{display:flex;gap:10px;font-weight:400;font-size:.9rem}.c input{width:auto}
+button{width:100%;margin-top:14px;padding:15px;border:0;border-radius:8px;background:var(--gold);color:#0d2247;font:700 1.1rem system-ui,sans-serif}
+h2{font-size:1.2rem;margin:28px 0 6px}a{color:inherit;font-weight:700}
+</style></head><body>
+<header><div class="w"><b>ZR</b>Financial Services</div></header>
+<main class="w">
+<h1>Car insurance due for renewal?</h1>
+<p>Send your details on WhatsApp and we’ll get back to you with a quote.</p>
+<form id="f">
+<label for="car">Car registration number</label>
+<div class="plate"><span>IND</span><input id="car" required maxlength="13" placeholder="MH02AB1234"></div>
+<label for="n">Your name</label><input id="n" required autocomplete="name">
+<label for="m">Mobile number</label><input id="m" type="tel" required pattern="[6-9][0-9]{9}" maxlength="10" title="Enter a 10-digit mobile number" autocomplete="tel-national">
+<label for="d">Policy expiry date (optional)</label><input id="d" type="date">
+<label class="c"><input type="checkbox" required>I agree that ZR Financial Services may contact me about my insurance enquiry.</label>
+<button>Get my quote on WhatsApp</button>
+<p id="s" role="status"></p>
+</form>
+<h2>We also help with</h2>
+<p>Health and life insurance, plus home, personal, business and vehicle loans, all over Mumbai.</p>
+<h2>Contact</h2>
+<p><a href="tel:+919224150356">+91 92241 50356</a><br><a href="mailto:zrfinservices@gmail.com">zrfinservices@gmail.com</a></p>
+</main>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+e.preventDefault();
+var v=function(i){return document.getElementById(i).value.trim()};
+var t='Car insurance quote request\nCar: '+v('car').toUpperCase()+'\nName: '+v('n')+'\nMobile: '+v('m')+'\nExpiry: '+(v('d')||'not given');
+var u='https://wa.me/919224150356?text='+encodeURIComponent(t);
+var s=document.getElementById('s');s.textContent='Now press Send in WhatsApp. If it did not open, ';
+var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent='tap here';s.appendChild(a);a.click();
+});
+</script></body></html>
